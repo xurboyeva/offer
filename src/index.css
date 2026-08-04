@@ -1,0 +1,730 @@
+/* ==================================================================
+   Offer.Store — umumiy stil fayli
+   ==================================================================
+   Barcha sectionlar shu fayldagi klasslardan foydalanadi. Tailwind
+   kerak emas — bu oddiy, hammaga tushunarli CSS.
+   ================================================================== */
+
+:root {
+	--color-purple: #7c5cfa;
+	--color-purple-hover: #6c4ce0;
+	--color-dark-bg: #0a0a0d;
+	--color-footer-bg: #1c1b1b;
+	--color-heading: #111114;
+	--color-muted: #9a9aa5;
+	--color-nav-text: #b8b8c0;
+	--color-card-bg: #18181d;
+	--color-card-border: #26262d;
+	--font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	color: var(--color-heading);
+}
+
+img {
+	max-width: 100%;
+	display: block;
+}
+
+a {
+	text-decoration: none;
+}
+
+button {
+	cursor: pointer;
+	font-family: inherit;
+	border: none;
+	background: none;
+}
+
+/* ---------- Umumiy yordamchi klasslar ---------- */
+
+.container {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.container-sm {
+	max-width: 896px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+.btn-primary {
+	margin-top: 0;
+	display: inline-block;
+	padding: 12px 24px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #fff;
+	background-color: var(--color-purple);
+	transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+	background-color: var(--color-purple-hover);
+}
+
+/* ==================================================================
+   1) Header + Hero (qora fon)
+   ================================================================== */
+
+.hero-wrapper {
+	min-height: auto;
+	background-color: var(--color-dark-bg);
+}
+
+/* --- Header --- */
+
+.site-header {
+	position: relative;
+	z-index: 20;
+}
+
+.header-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 24px 24px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.logo {
+	font-size: 20px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.logo-accent {
+	color: var(--color-purple);
+}
+
+.nav-desktop {
+	display: none;
+	align-items: center;
+	gap: 32px;
+}
+
+@media (min-width: 768px) {
+	.nav-desktop {
+		display: flex;
+	}
+}
+
+.nav-link {
+	font-size: 14px;
+	color: var(--color-nav-text);
+	transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+	color: #fff;
+}
+
+.menu-toggle {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+}
+
+@media (min-width: 768px) {
+	.menu-toggle {
+		display: none;
+	}
+}
+
+.menu-toggle-bar {
+	width: 24px;
+	height: 2px;
+	background-color: #fff;
+	display: block;
+}
+
+.nav-mobile {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 0 24px 24px;
+}
+
+@media (min-width: 768px) {
+	.nav-mobile {
+		display: none;
+	}
+}
+
+/* --- Hero --- */
+
+.hero {
+	position: relative;
+	overflow: hidden;
+}
+
+.hero-pattern {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.hero-content {
+	position: relative;
+	z-index: 10;
+	max-width: 896px;
+	margin: 0 auto;
+	padding: 64px 24px 80px;
+	text-align: center;
+}
+
+.hero-title {
+	font-size: 36px;
+	font-weight: 800;
+	line-height: 1.15;
+	color: #fff;
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.hero-title {
+		font-size: 60px;
+	}
+}
+
+.hero-title-accent {
+	color: var(--color-purple);
+}
+
+.hero-subtitle {
+	margin: 24px auto 0;
+	max-width: 640px;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+	.hero-subtitle {
+		font-size: 18px;
+	}
+}
+
+.hero-content .btn-primary {
+	margin-top: 32px;
+}
+
+.stats-row {
+	position: relative;
+	z-index: 10;
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 0 24px 64px;
+}
+
+.stats-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+}
+
+@media (min-width: 640px) {
+	.stats-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (min-width: 1024px) {
+	.stats-grid {
+		grid-template-columns: repeat(5, 1fr);
+	}
+}
+
+.stat-card {
+	border-radius: 16px;
+	padding: 20px;
+	background-color: var(--color-card-bg);
+	border: 1px solid var(--color-card-border);
+}
+
+.stat-value {
+	font-size: 20px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.stat-label {
+	margin-top: 4px;
+	font-size: 12px;
+	color: var(--color-muted);
+}
+
+/* ==================================================================
+   2) Represented in... (xarita)
+   ================================================================== */
+
+.map-section {
+	background-color: #fff;
+}
+
+.map-section-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 80px 24px;
+	display: grid;
+	gap: 48px;
+	align-items: center;
+}
+
+@media (min-width: 768px) {
+	.map-section-inner {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.map-svg {
+	width: 100%;
+	height: auto;
+	max-width: 320px;
+	margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+	.map-svg {
+		margin: 0;
+	}
+}
+
+.map-heading {
+	font-size: 30px;
+	font-weight: 800;
+	line-height: 1.3;
+	color: var(--color-heading);
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.map-heading {
+		font-size: 36px;
+	}
+}
+
+.map-heading-accent {
+	color: var(--color-purple);
+}
+
+.map-subtext {
+	margin-top: 16px;
+	font-size: 14px;
+	color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+	.map-subtext {
+		font-size: 16px;
+	}
+}
+
+/* ==================================================================
+   3) Rates (izometrik grafik)
+   ================================================================== */
+
+.rates-section {
+	background-color: #fff;
+}
+
+.rates-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 80px 24px;
+	display: grid;
+	gap: 48px;
+	align-items: center;
+}
+
+@media (min-width: 768px) {
+	.rates-inner {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.rates-heading {
+	font-size: 24px;
+	font-weight: 800;
+	line-height: 1.3;
+	color: var(--color-heading);
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.rates-heading {
+		font-size: 30px;
+	}
+}
+
+.rates-heading-accent {
+	color: var(--color-purple);
+}
+
+.rates-illustration {
+	width: 100%;
+	height: auto;
+}
+
+/* ==================================================================
+   4) Why we can do that (foto)
+   ================================================================== */
+
+.why-section {
+	position: relative;
+	overflow: hidden;
+	background-color: #fff;
+}
+
+.why-grid-corner {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 160px;
+	height: 160px;
+	pointer-events: none;
+}
+
+.why-inner {
+	position: relative;
+	max-width: 1024px;
+	margin: 0 auto;
+	padding: 64px 24px;
+}
+
+.why-heading {
+	font-size: 24px;
+	font-weight: 800;
+	color: var(--color-heading);
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.why-heading {
+		font-size: 30px;
+	}
+}
+
+.why-photo-card {
+	margin-top: 24px;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.why-photo-card img {
+	width: 100%;
+	height: auto;
+}
+
+/* ==================================================================
+   5) Own production (delivery + call-centre)
+   ================================================================== */
+
+.production-section {
+	background-color: #fff;
+}
+
+.production-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 64px 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+}
+
+.production-intro {
+	max-width: 576px;
+}
+
+.section-heading-lg {
+	font-size: 24px;
+	font-weight: 800;
+	color: var(--color-heading);
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.section-heading-lg {
+		font-size: 30px;
+	}
+}
+
+.section-heading-md {
+	font-size: 20px;
+	font-weight: 800;
+	color: var(--color-heading);
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.section-heading-md {
+		font-size: 24px;
+	}
+}
+
+.highlight-text {
+	margin-top: 12px;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+	.highlight-text {
+		font-size: 16px;
+	}
+}
+
+.highlight {
+	color: var(--color-purple);
+	font-weight: 700;
+}
+
+.feature-row {
+	display: grid;
+	gap: 32px;
+	align-items: center;
+}
+
+@media (min-width: 768px) {
+	.feature-row {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.feature-photo {
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feature-photo img {
+	width: 100%;
+	height: auto;
+}
+
+/* ==================================================================
+   6) Product stats (karusel) + Brand recognition panel
+   ================================================================== */
+
+.stats-carousel-section {
+	background-color: #fff;
+}
+
+.stats-carousel-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 64px 24px;
+}
+
+.carousel-track {
+	margin-top: 32px;
+	display: flex;
+	gap: 16px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+	display: none;
+}
+
+.product-card {
+	flex-shrink: 0;
+	width: 160px;
+	text-align: left;
+	border-radius: 16px;
+	padding: 16px;
+	border: 1px solid #ededf0;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	transition:
+		box-shadow 0.2s ease,
+		border-color 0.2s ease;
+	background-color: #fff;
+}
+
+.product-card.is-selected {
+	border: 2px solid var(--color-purple);
+	box-shadow: 0 8px 20px rgba(124, 92, 250, 0.18);
+}
+
+.product-photo-wrap {
+	height: 96px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.product-photo-wrap img {
+	max-height: 96px;
+	width: auto;
+}
+
+.product-stats-line {
+	margin-top: 12px;
+	font-size: 12px;
+	color: var(--color-heading);
+}
+
+.product-price {
+	font-weight: 700;
+	color: var(--color-purple);
+}
+
+.product-requests {
+	margin-top: 4px;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--color-purple);
+}
+
+.carousel-controls {
+	margin-top: 24px;
+	display: flex;
+	gap: 12px;
+}
+
+.carousel-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	border: 1px solid #e5e5ea;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--color-heading);
+	font-size: 16px;
+	background-color: #fff;
+}
+
+.brand-panel {
+	background-color: var(--color-dark-bg);
+}
+
+.brand-panel-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 40px 24px;
+	display: flex;
+	align-items: center;
+	gap: 32px;
+}
+
+.brand-photo-card {
+	flex-shrink: 0;
+	width: 120px;
+	height: 120px;
+	border-radius: 16px;
+	background-color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.brand-photo-card img {
+	max-height: 80px;
+	width: auto;
+}
+
+.brand-text-line {
+	font-size: 18px;
+	font-weight: 700;
+	margin: 0;
+	color: #fff;
+}
+
+@media (min-width: 768px) {
+	.brand-text-line {
+		font-size: 20px;
+	}
+}
+
+.brand-text-line .highlight {
+	color: var(--color-purple);
+}
+
+/* ==================================================================
+   7) Convenient platform (laptop mockup)
+   ================================================================== */
+
+.platform-section {
+	background-color: #fff;
+	text-align: center;
+}
+
+.platform-inner {
+	max-width: 896px;
+	margin: 0 auto;
+	padding: 64px 24px;
+}
+
+.platform-heading {
+	font-size: 24px;
+	font-weight: 800;
+	color: var(--color-heading);
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.platform-heading {
+		font-size: 30px;
+	}
+}
+
+.platform-illustration-wrap {
+	margin-top: 32px;
+}
+
+.platform-svg {
+	width: 100%;
+	height: auto;
+	max-width: 672px;
+	margin: 0 auto;
+}
+
+.platform-inner .btn-primary {
+	margin-top: 16px;
+}
+
+/* ==================================================================
+   8) Footer
+   ================================================================== */
+
+.site-footer {
+	border-radius: 24px 24px 0 0;
+	background-color: var(--color-footer-bg);
+}
+
+.footer-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 32px 24px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 16px 40px;
+}
+
+.footer-logo {
+	font-size: 18px;
+	font-weight: 700;
+	color: #fff;
+}

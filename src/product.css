@@ -1,0 +1,39 @@
+/* ==================================================================
+   Offer.Store — Page 2 uchun stil fayli
+   ==================================================================
+   Umumiy narsalar (ranglar, .map-heading va h.k.) offer_store.css
+   faylida ham bor edi — shu klasslarni page2'da qayta ishlatamiz,
+   shuning uchun bu faylni offer_store.css BILAN BIRGA ulang:
+
+     import '../offer_store.css';
+     import './page2.css';
+
+   Bu fayl faqat Page 2'ga xos yangi klasslarni o'z ichiga oladi.
+   Page 2'ning boshqa sectionlarini qo'shgan sari shu faylga
+   qo'shib boramiz.
+   ================================================================== */
+
+/* ---------- "Represented in..." (butun dunyo xaritasi) ---------- */
+
+.world-map-section {
+	background-color: #fff;
+}
+
+.world-map-inner {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 64px 24px;
+}
+
+.world-map-svg {
+	width: 100%;
+	height: auto;
+	max-width: 720px;
+	margin: 0 auto;
+	display: block;
+}
+
+.world-map-text {
+	margin-top: 24px;
+	max-width: 480px;
+}
